@@ -1,0 +1,528 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #2a2a2a 0%, #1a1a1a 100%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    color: #333;
+}
+
+.header {
+    background: #b50000;
+    padding: 1.5rem 2rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-bottom: 3px solid #8a0000;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: white;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.logo::before {
+    content: '⚡ ';
+}
+
+.main-container {
+    flex: 1;
+    display: flex;
+    padding: 2rem;
+    gap: 2rem;
+}
+
+.sidebar {
+    width: 280px;
+    background: white;
+    border-radius: 10px;
+    padding: 1.5rem;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    height: fit-content;
+    color: black;
+    border: 2px solid #b50000;
+}
+
+.sidebar h3 {
+    color: #b50000;
+    margin-bottom: 1rem;
+    border-bottom: 3px solid #b50000;
+    padding-bottom: 0.5rem;
+    font-weight: bold;
+}
+
+.btn {
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    color: black;
+}
+
+.btn-primary {
+    background: white;
+    color: black;
+    border: 2px solid #b50000;
+}
+
+.btn-secondary {
+    background: #e0e0e0;
+    color: black;
+    border: 2px solid #666;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+.workspace {
+    flex: 1;
+    background: white;
+    border-radius: 10px;
+    position: relative;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    border: 2px solid #b50000;
+}
+
+.workspace-header {
+    background: #f5f5f5;
+    padding: 1rem;
+    border-bottom: 3px solid #b50000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.workspace-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #b50000;
+}
+
+.workspace-controls {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.car-container {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+    background: #3a3a3a;
+    position: relative;
+}
+
+.car-view-interactive {
+    width: 400px;
+    height: 700px;
+    background: linear-gradient(180deg, #b50000 0%, #d40000 50%, #b50000 100%);
+    border-radius: 80px 80px 20px 20px;
+    position: relative;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+    border: 3px solid #8a0000;
+}
+
+.car-hood {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    height: 250px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 60px 60px 0 0;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-weight: bold;
+}
+
+.car-hood:hover {
+    background: rgba(0, 0, 0, 0.5);
+}
+
+.car-hood.open {
+    transform: translateX(-50%) translateY(-20px) rotateX(20deg);
+    background: rgba(0, 0, 0, 0.2);
+}
+
+.engine-bay {
+    position: absolute;
+    top: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 85%;
+    height: 220px;
+    background: #1a1a1a;
+    border-radius: 40px 40px 0 0;
+    display: none;
+    padding: 1rem;
+}
+
+.engine-bay.visible {
+    display: block;
+}
+
+.car-part-interactive {
+    position: absolute;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    font-weight: bold;
+    text-align: center;
+    padding: 0.5rem;
+}
+
+.car-part-interactive:hover {
+    transform: scale(1.1);
+    z-index: 10;
+    box-shadow: 0 0 20px rgba(0, 255, 136, 0.8);
+}
+
+.car-part-interactive.connected {
+    border: 3px solid #4CAF50;
+    background: rgba(76, 175, 80, 0.3);
+    color: black;
+    font-weight: bold;
+}
+
+.car-part-interactive.disconnected {
+    border: 3px solid #b50000;
+    background: rgba(181, 0, 0, 0.3);
+    animation: blink 1s infinite;
+    color: black;
+    font-weight: bold;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+.electric-motor {
+    top: 50px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 70px;
+    background: #00BCD4;
+    color: white;
+    font-weight: bold;
+    font-size: 0.75rem;
+}
+
+.electric-motor:hover {
+    transform: translateX(-50%) scale(1.1);
+}
+
+.high-voltage-battery {
+    top: 140px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 140px;
+    height: 50px;
+    background: #4CAF50;
+    color: white;
+    font-weight: bold;
+    font-size: 0.75rem;
+}
+
+.high-voltage-battery:hover {
+    transform: translateX(-50%) scale(1.1);
+}
+
+.inverter {
+    top: 20px;
+    right: 20px;
+    width: 60px;
+    height: 50px;
+    background: #FF5722;
+    color: white;
+    font-weight: bold;
+    font-size: 0.75rem;
+}
+
+.charger {
+    top: 80px;
+    right: 20px;
+    width: 50px;
+    height: 45px;
+    background: #FFC107;
+    color: black;
+    font-weight: bold;
+    font-size: 0.75rem;
+}
+
+.bms {
+    top: 20px;
+    left: 20px;
+    width: 55px;
+    height: 50px;
+    background: #9C27B0;
+    color: white;
+    font-weight: bold;
+    font-size: 0.75rem;
+}
+
+.cooling-system {
+    top: 80px;
+    left: 20px;
+    width: 55px;
+    height: 45px;
+    background: #03A9F4;
+    color: white;
+    font-weight: bold;
+    font-size: 0.75rem;
+}
+
+.headlight-left {
+    top: 150px;
+    left: 30px;
+    width: 40px;
+    height: 40px;
+    background: #FFF59D;
+    color: black;
+    border-radius: 50%;
+    font-weight: bold;
+}
+
+.headlight-right {
+    top: 150px;
+    right: 30px;
+    width: 40px;
+    height: 40px;
+    background: #FFF59D;
+    color: black;
+    border-radius: 50%;
+    font-weight: bold;
+}
+
+.headlight-left.on, .headlight-right.on {
+    background: #FFEB3B;
+    box-shadow: 0 0 30px #FFEB3B;
+    color: black;
+}
+
+.car-windshield {
+    position: absolute;
+    top: 280px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80%;
+    height: 120px;
+    background: rgba(100, 150, 200, 0.3);
+    border-radius: 20px 20px 0 0;
+    border: 3px solid #333;
+}
+
+.car-door-left {
+    position: absolute;
+    top: 420px;
+    left: 10px;
+    width: 60px;
+    height: 150px;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 10px;
+}
+
+.car-door-right {
+    position: absolute;
+    top: 420px;
+    right: 10px;
+    width: 60px;
+    height: 150px;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 10px;
+}
+
+.part-label {
+    font-size: 0.7rem;
+    margin-top: 0.2rem;
+}
+
+.properties-panel {
+    width: 300px;
+    background: white;
+    border-radius: 10px;
+    padding: 1.5rem;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    max-height: calc(100vh - 180px);
+    overflow-y: auto;
+    color: black;
+    border: 2px solid #b50000;
+}
+
+.properties-panel h3 {
+    color: #b50000;
+    margin-bottom: 1rem;
+    border-bottom: 3px solid #b50000;
+    padding-bottom: 0.5rem;
+    font-weight: bold;
+}
+
+.status-indicator {
+    padding: 1rem;
+    border-radius: 8px;
+    margin: 1rem 0;
+    text-align: center;
+    font-weight: bold;
+}
+
+.status-ok {
+    background: #e8f5e9;
+    color: #1b5e20;
+    border: 2px solid #4caf50;
+    font-weight: bold;
+}
+
+.status-warning {
+    background: #fff3e0;
+    color: #e65100;
+    border: 2px solid #ff9800;
+    font-weight: bold;
+}
+
+.status-error {
+    background: #ffebee;
+    color: #b50000;
+    border: 2px solid #b50000;
+    font-weight: bold;
+}
+
+.alert-panel {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: white;
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    z-index: 1000;
+    max-width: 400px;
+    text-align: center;
+    color: black;
+    display: none;
+}
+
+.alert-panel.show {
+    display: block;
+    animation: alertPop 0.3s ease-out;
+}
+
+@keyframes alertPop {
+    0% { transform: translate(-50%, -50%) scale(0.8); opacity: 0; }
+    100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+}
+
+.alert-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.alert-title {
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin-bottom: 1rem;
+}
+
+.alert-message {
+    margin-bottom: 2rem;
+    line-height: 1.5;
+}
+
+.simulation-controls {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    display: flex;
+    gap: 1rem;
+    z-index: 1000;
+}
+
+.btn-simulation {
+    padding: 1rem 1.5rem;
+    border: 3px solid #333;
+    border-radius: 50px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    color: black;
+}
+
+.btn-test {
+    background: white;
+    color: black;
+    border-color: #b50000;
+}
+
+.btn-reset {
+    background: #e0e0e0;
+    color: black;
+    border-color: #666;
+}
+
+.btn-simulation:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+}
+
+.component-info {
+    background: #f5f5f5;
+    padding: 1rem;
+    border-radius: 8px;
+    margin: 1rem 0;
+    border: 2px solid #ddd;
+    color: black;
+}
+
+.voltage-display {
+    background: #2a2a2a;
+    color: #00ff00;
+    padding: 0.5rem;
+    border-radius: 5px;
+    font-family: 'Courier New', monospace;
+    text-align: center;
+    margin: 0.5rem 0;
+    font-weight: bold;
+    font-size: 1.2rem;
+    border: 2px solid #b50000;
+}
+
+@media (max-width: 1200px) {
+    .main-container {
+        flex-direction: column;
+    }
+    
+    .sidebar,
+    .properties-panel {
+        width: 100%;
+    }
+}

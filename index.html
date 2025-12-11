@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador de Carro Elétrico (EV)</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="logo">Simulador de Carro Elétrico (EV)</div>
+    </header>
+
+    <div class="main-container">
+        <aside class="sidebar">
+            <h3>🎮 Controles</h3>
+            <div class="component-info">
+                <p style="margin-bottom: 1rem;">Clique nas peças do carro elétrico para conectar/desconectar</p>
+                <button class="btn btn-primary" onclick="toggleHood()" style="width: 100%; margin-bottom: 0.5rem;">
+                    🚗 Abrir/Fechar Capô
+                </button>
+                <button class="btn btn-secondary" onclick="toggleIgnition()" style="width: 100%; margin-bottom: 0.5rem;">
+                    🔋 Ligar/Desligar Sistema
+                </button>
+                <button class="btn btn-secondary" onclick="toggleHeadlights()" style="width: 100%; margin-bottom: 0.5rem;">
+                    💡 Ligar/Desligar Faróis
+                </button>
+                <button class="btn btn-secondary" onclick="toggleCharging()" style="width: 100%;">
+                    🔌 Iniciar/Parar Carregamento
+                </button>
+            </div>
+
+            <h3 style="margin-top: 2rem;">📋 Instruções</h3>
+            <div class="component-info">
+                <ul style="padding-left: 1.5rem; line-height: 1.8;">
+                    <li>Clique no capô para abrir</li>
+                    <li>Clique nas peças para conectar/desconectar</li>
+                    <li>Verde = Conectado</li>
+                    <li>Vermelho = Desconectado</li>
+                    <li>Observe os alertas!</li>
+                </ul>
+            </div>
+
+            <h3 style="margin-top: 2rem;">⚠️ Experimente:</h3>
+            <div class="component-info">
+                <ul style="padding-left: 1.5rem; line-height: 1.8;">
+                    <li>Desconectar a bateria HV</li>
+                    <li>Remover o BMS</li>
+                    <li>Desligar o inversor</li>
+                    <li>Desconectar o motor elétrico</li>
+                    <li>Desativar o resfriamento</li>
+                </ul>
+            </div>
+        </aside>
+
+        <main class="workspace">
+            <div class="workspace-header">
+                <div class="workspace-title">⚡ Vista Interativa do Veículo Elétrico</div>
+                <div class="workspace-controls">
+                    <button class="btn btn-secondary" onclick="resetAllConnections()">🔄 Reconectar Tudo</button>
+                </div>
+            </div>
+            <div class="car-container">
+                <div class="car-view-interactive">
+                    <!-- Capô -->
+                    <div class="car-hood" id="carHood" onclick="toggleHood()">
+                        ⚡ Clique para abrir o capô
+                    </div>
+
+                    <!-- Compartimento do Motor Elétrico -->
+                    <div class="engine-bay" id="engineBay">
+                        <!-- Motor Elétrico -->
+                        <div class="car-part-interactive electric-motor connected" id="electricMotor" onclick="togglePart('electricMotor')">
+                            <div>⚡</div>
+                            <div class="part-label">Motor Elétrico</div>
+                        </div>
+
+                        <!-- Bateria Alta Voltagem -->
+                        <div class="car-part-interactive high-voltage-battery connected" id="highVoltageBattery" onclick="togglePart('highVoltageBattery')">
+                            <div>🔋</div>
+                            <div class="part-label">Bateria HV (400V)</div>
+                        </div>
+
+                        <!-- Inversor -->
+                        <div class="car-part-interactive inverter connected" id="inverter" onclick="togglePart('inverter')">
+                            <div>🔄</div>
+                            <div class="part-label">Inversor</div>
+                        </div>
+
+                        <!-- Carregador -->
+                        <div class="car-part-interactive charger connected" id="charger" onclick="togglePart('charger')">
+                            <div>🔌</div>
+                            <div class="part-label">Carregador</div>
+                        </div>
+
+                        <!-- BMS -->
+                        <div class="car-part-interactive bms connected" id="bms" onclick="togglePart('bms')">
+                            <div>🧠</div>
+                            <div class="part-label">BMS</div>
+                        </div>
+
+                        <!-- Sistema de Resfriamento -->
+                        <div class="car-part-interactive cooling-system connected" id="coolingSystem" onclick="togglePart('coolingSystem')">
+                            <div>❄️</div>
+                            <div class="part-label">Resfriamento</div>
+                        </div>
+
+                        <!-- Farol Esquerdo -->
+                        <div class="car-part-interactive headlight-left connected" id="headlightLeft" onclick="togglePart('headlightLeft')">
+                            <div>💡</div>
+                        </div>
+
+                        <!-- Farol Direito -->
+                        <div class="car-part-interactive headlight-right connected" id="headlightRight" onclick="togglePart('headlightRight')">
+                            <div>💡</div>
+                        </div>
+                    </div>
+
+                    <!-- Para-brisa -->
+                    <div class="car-windshield"></div>
+
+                    <!-- Portas -->
+                    <div class="car-door-left"></div>
+                    <div class="car-door-right"></div>
+                </div>
+            </div>
+        </main>
+
+        <aside class="properties-panel">
+            <h3>📊 Status do Sistema</h3>
+            
+            <div class="status-indicator" id="systemStatus">
+                ⚪ Sistema Desligado
+            </div>
+
+            <div class="component-info">
+                <h4>Tensão da Bateria HV:</h4>
+                <div class="voltage-display" id="systemVoltage">0.0V</div>
+            </div>
+
+            <div class="component-info">
+                <h4>Carga da Bateria:</h4>
+                <div id="batteryCharge" style="font-weight: bold; color: #4CAF50;">85%</div>
+            </div>
+
+            <div class="component-info">
+                <h4>Componentes Ativos:</h4>
+                <div id="activeComponents">Nenhum</div>
+            </div>
+
+            <div class="component-info">
+                <h4>Problemas Detectados:</h4>
+                <div id="systemProblems">Nenhum</div>
+            </div>
+
+            <div id="properties-content">
+                <p style="color: #666; text-align: center; margin-top: 2rem;">
+                    Selecione um componente para ver detalhes
+                </p>
+            </div>
+        </aside>
+    </div>
+
+    <div class="simulation-controls">
+        <button class="btn-simulation btn-test" onclick="testSystem()">
+            🔍 Testar Sistema
+        </button>
+        <button class="btn-simulation btn-reset" onclick="resetSystem()">
+            🔄 Reset
+        </button>
+    </div>
+
+    <!-- Alert Panel -->
+    <div class="alert-panel" id="alertPanel">
+        <div class="alert-icon" id="alertIcon">⚠️</div>
+        <div class="alert-title" id="alertTitle">Atenção!</div>
+        <div class="alert-message" id="alertMessage">Mensagem de alerta</div>
+        <button class="btn btn-primary" onclick="closeAlert()">OK</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
